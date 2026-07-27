@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplement Station AI</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(17, 24, 39, 0.85);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --input-bg: #111827;
+            --input-border: #1f2937;
+            --primary-gradient: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            --primary-glow: rgba(6, 182, 212, 0.35);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+        body {
+            background-color: #080c14 !important;
+            background-image: 
+                radial-gradient(circle at 50% 25%, rgba(6, 182, 212, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 40%),
+                radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 24px 24px;
+            background-attachment: fixed;
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 40px 15px;
+        }        
+        .wrapper {
+            width: 100%;
+            max-width: 680px;
+        }
+
+        /* Header Styling */
+        .brand-title {
+            font-size: clamp(1.8rem, 3.2vw, 2.5rem) !important;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #22d3ee, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.6rem !important;
+            white-space: nowrap;
+        }
+
+        .subtitle-text {
+            color: #94a3b8 !important;
+            font-size: 0.92rem;
+            font-weight: 400;
+            line-height: 1.6;
+            max-width: 480px;
+            margin: 0 auto !important;
+            opacity: 0.9;
+        }
+
+        /* Main Glass Card */
+        .main-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--card-border);
+            padding: 2.25rem !important;
+        }
+
+        .form-label {
+            color: #d1d5db;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Input Controls */
+        .form-control, .form-select {
+            background-color: var(--input-bg) !important;
+            border: 1px solid var(--input-border) !important;
+            color: #f9fafb !important;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #06b6d4 !important;
+            box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.15) !important;
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: #4b5563 !important;
+        }
+
+        .form-select option {
+            background-color: #111827;
+            color: #f9fafb;
+        }
+
+        /* Generate Button */
+        .btn-generate {
+            background: var(--primary-gradient) !important;
+            color: #ffffff !important;
+            border: none !important;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            border-radius: 10px;
+            padding: 14px;
+            box-shadow: 0 10px 25px -5px var(--primary-glow);
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(6, 182, 212, 0.5);
+            opacity: 0.95;
+        }
+
+        .btn-generate:active {
+            transform: translateY(0);
+        }
+
+        /* Loading Spinner */
+        .spinner-border {
+            width: 2rem;
+            height: 2rem;
+            border-width: 0.2em;
+        }
+
+        /* Result Section */
+        .result-box {
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 14px;
+            background: rgba(15, 23, 42, 0.7);
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+        }
+
+        .title-teal {
+            color: #22d3ee;
+            font-weight: 700;
+        }
+
+        /* Product Image Styling */
+        .product-img {
+            max-height: 160px;
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            padding: 6px;
+            background: #000;
+            display: none;
+        }
+
+        /* Action Buttons */
+        .btn-copy {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%) !important;
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 0.88rem;
+            border-radius: 8px;
+            padding: 10px;
+            border: none !important;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+            transition: all 0.25s ease;
+        }
+
+        .btn-copy:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.5);
+            opacity: 0.95;
+            color: #ffffff !important;
+        }
+
+        .btn-speak {
+            background: rgba(255, 255, 255, 0.08) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 0.88rem;
+            border-radius: 8px;
+            padding: 10px;
+            transition: all 0.25s ease;
+        }
+
+        .btn-speak:hover {
+            background: rgba(255, 255, 255, 0.18) !important;
+            color: #ffffff !important;
+        }
+
+        .btn-speak.speaking {
+            background: #ef4444 !important;
+            border-color: #ef4444 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper text-center">
+        
+        <!-- Header Section -->
+        <div class="mb-4">
+            <h2 class="brand-title mb-2">SUPPLEMENT STATION AI <i class="bi bi-lightning-charge-fill text-warning fs-4"></i></h2>
+            <p class="subtitle-text mb-0">Craft high-converting, professional fitness descriptions powered by AI in seconds.</p>
+        </div>
+
+        <!-- Main Card Section -->
+        <div class="main-card text-start">
+            <form id="generator-form">
+                
+                <!-- Supplement Name -->
+                <div class="mb-3">
+                    <label class="form-label"><i class="bi bi-capsule-capsule text-info"></i> Supplement Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="supplement-name" placeholder="e.g., Whey Protein Gold Standard" required>
+                </div>
+
+                <!-- Category -->
+                <div class="mb-3">
+                    <label class="form-label"><i class="bi bi-grid-fill text-info"></i> Category</label>
+                    <select class="form-select" id="category">
+                        <option value="" selected disabled>Select a category (Optional)</option>
+                        <option value="Protein Powder">Protein Powder</option>
+                        <option value="Creatine">Creatine</option>
+                        <option value="Pre-Workout">Pre-Workout</option>
+                        <option value="Vitamins & Minerals">Vitamins & Minerals</option>
+                    </select>
+                </div>
+
+                <!-- Key Ingredients & Details -->
+                <div class="mb-3">
+                    <label class="form-label"><i class="bi bi-card-checklist text-info"></i> Key Ingredients & Details</label>
+                    <input type="text" class="form-control" id="ingredients" placeholder="e.g., Chocolate flavor, 24g protein, Sugar-free">
+                </div>
+
+                <!-- Target Fitness Goal -->
+                <div class="mb-3">
+                    <label class="form-label"><i class="bi bi-trophy-fill text-info"></i> Target Fitness Goal</label>
+                    <select class="form-select" id="fitness-goal">
+                        <option value="" selected disabled>Select a goal (Optional)</option>
+                        <option value="Muscle Building">Muscle Building</option>
+                        <option value="Fat Loss">Fat Loss</option>
+                        <option value="Energy & Endurance">Energy & Endurance</option>
+                        <option value="Overall Health">Overall Health</option>
+                    </select>
+                </div>
+
+                <!-- Tone of Voice -->
+                <div class="mb-4">
+                    <label class="form-label"><i class="bi bi-megaphone-fill text-info"></i> Tone of Voice</label>
+                    <select class="form-select" id="tone-voice">
+                        <option value="Energetic & Motivational" selected>⚡ Energetic & Fitness Bro </option>
+                        <option value="Professional & Scientific">🧪 Professional & Scientific </option>
+                        <option value="High-Converting Sales">🔥 Persuasive & Salesy </option>
+                        <option value="Short & Social Media">📱 Short & Punch</option>
+                    </select>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="generate-btn" class="btn btn-generate w-100 text-uppercase">
+                    <i class="bi bi-magic"></i> GENERATE DESCRIPTION
+                </button>
+            </form>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="text-center mt-4 d-none">
+                <div class="spinner-border text-info" role="status"></div>
+                <p class="mt-2 text-muted small fw-medium">Crafting AI details, please wait...</p>
+            </div>
+
+            <!-- Result Container -->
+            <div id="result-container" class="result-box mt-4 p-4 d-none">
+                <h6 class="title-teal fs-6 mb-3 d-flex align-items-center gap-2">
+                    <i class="bi bi-stars"></i> Generated Description
+                </h6>
+                
+                <!-- Product Image Container -->
+                <div class="text-center my-3">
+                    <img id="product-image" src="" alt="" class="product-img mx-auto">
+                </div>
+
+                <!-- Generated Text -->
+                <p id="result-text" class="text-light mb-3" style="line-height: 1.7; font-size: 0.9rem; color: #e2e8f0 !important;"></p>
+                
+                <!-- Action Buttons (Copy & Listen) -->
+                <div class="d-flex gap-2">
+                    <button id="copy-btn" class="btn btn-copy flex-fill d-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-clipboard"></i> Copy Description
+                    </button>
+                    <button id="speak-btn" class="btn btn-speak flex-fill d-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-volume-up-fill"></i> Listen
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>

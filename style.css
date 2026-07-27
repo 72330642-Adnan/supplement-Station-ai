@@ -1,0 +1,125 @@
+/* 1. import professional fonts from google*/
+/* We use Inter for regular text, and Montserrat for headings and buttons to give a strong athletic vibe */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap');
+
+/*2. General website background (Dark Gradient) */
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364) !important;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* 3. Main heading style with gradient text (Gradient Text) */
+h2.text-primary {
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    background: -webkit-linear-gradient(45deg, #00f2fe, #4facfe);/* Vibrant blue/cyan color gradient */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0px 4px 15px rgba(0, 242, 254, 0.2);
+}
+
+/* 4. Form card layout (Glassmorphism Effect) */
+.card {
+    background-color: rgba(25, 30, 40, 0.75) !important; 
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1) !important; 
+    border-radius: 16px !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6) !important; 
+}
+/* 5. Text and label styling inside the form */
+.form-label {
+    color: #cbd5e1; /* رمادي فاتح مريح للعين */
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.text-muted, .text-secondary {
+    color: #94a3b8 !important;
+}
+
+/* 6. styling input fields(Inputs & Selects) */
+.form-control, .form-select {
+    background-color: rgba(0, 0, 0, 0.25) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    border-radius: 8px;
+    padding: 12px;
+    transition: all 0.3s ease;
+}
+
+/*(Placeholder text color) */
+.form-control::placeholder {
+    color: #64748b !important;
+}
+
+/* dropdown menu option colors*/
+.form-select option {
+    background-color: #1e293b;
+    color: #ffffff;
+}
+
+/* field focus effect(Focus) */
+.form-control:focus, .form-select:focus {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    border-color: #4facfe !important;
+    box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.3) !important; 
+}
+
+/* 7.Generation button  (The Power Button) */
+#generateBtn {
+    background: linear-gradient(45deg, #ff416c, #ff4b2b) !important;
+    border: none !important;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 800;
+    padding: 14px;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(255, 75, 43, 0.4);
+}
+
+/* hover effect on button*/
+#generateBtn:hover {
+    transform: translateY(-3px) scale(1.02); 
+    box-shadow: 0 12px 25px rgba(255, 75, 43, 0.6);
+    background: linear-gradient(45deg, #ff4b2b, #ff416c) !important; 
+}
+/* 8. Result box layout (where AI response will appear) */
+#resultText.bg-light {
+    background-color: rgba(0, 0, 0, 0.35) !important;
+    border: 1px solid rgba(79, 172, 254, 0.3) !important;
+    border-left: 4px solid #4facfe !important; 
+    color: #e2e8f0 !important;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    border-radius: 6px;
+}
+
+/* Reult Title*/
+.text-success {
+    color: #4facfe !important; /* changing green color to matching blue*/
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+/* 9. copy button layout(Copy Button) */
+#copyBtn {
+    border-color: #4facfe;
+    color: #4facfe;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+#copyBtn:hover {
+    background-color: #4facfe;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(79, 172, 254, 0.4);
+}
