@@ -32,7 +32,7 @@ h2.text-primary {
 }
 /* 5. Text and label styling inside the form */
 .form-label {
-    color: #cbd5e1; /* رمادي فاتح مريح للعين */
+    color: #cbd5e1; 
     font-weight: 500;
     letter-spacing: 0.5px;
 }

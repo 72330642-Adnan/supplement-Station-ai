@@ -37,7 +37,7 @@ form.addEventListener('submit', async (e) => {
     resultContainer.classList.add('d-none');
     productImage.style.display = 'none';
 
-// 2. Simulate data and image generation
+    // 2. Simulate data and image generation
     setTimeout(() => {
         
         let description = `Experience premium quality with ${name}. `;
